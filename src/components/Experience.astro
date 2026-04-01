@@ -1,0 +1,180 @@
+---
+// Experience.astro — The Solution: program & what you get
+---
+<section class="section" id="experiencia" aria-labelledby="experiencia-title">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="label">La experiencia</span>
+      <h2 class="heading-1 mt-sm" id="experiencia-title">
+        Un fin de semana que cambia <em style="color:var(--clr-fuchsia);font-style:italic">cómo te perciben</em>.
+      </h2>
+      <p class="text-muted mt-sm" style="max-width:600px;margin-inline:auto">
+        No te voy a enseñar a "hablar bonito". Te voy a enseñar a que tu
+        audiencia no pueda ignorarte.
+      </p>
+    </div>
+
+    <!-- Program timeline -->
+    <div class="program mt-lg">
+      <div class="program-card card reveal reveal-delay-1">
+        <div class="program-header">
+          <div class="program-icon" aria-hidden="true">🖥️</div>
+          <div>
+            <span class="tag">Sesión 1 · Online</span>
+            <h3 class="program-title">Arrancamos motores</h3>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <ul class="program-meta">
+          <li><span class="meta-icon">📅</span> 25 de mayo de 2026</li>
+          <li><span class="meta-icon">⏰</span> 19:00 — 20:30 h</li>
+          <li><span class="meta-icon">💻</span> 100% online</li>
+        </ul>
+        <p class="text-muted program-desc">
+          Primera toma de contacto. Llegamos preparados, conectados y con las
+          expectativas correctas. Sin filtros, sin presentaciones frías.
+        </p>
+      </div>
+
+      <div class="program-connector" aria-hidden="true">
+        <div class="connector-line"></div>
+        <div class="connector-dot"></div>
+      </div>
+
+      <div class="program-card card reveal reveal-delay-2">
+        <div class="program-header">
+          <div class="program-icon" aria-hidden="true">🎤</div>
+          <div>
+            <span class="tag">Sesiones 2 y 3 · Presencial</span>
+            <h3 class="program-title">El evento que te cambia</h3>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <ul class="program-meta">
+          <li><span class="meta-icon">📅</span> 30 y 31 de mayo de 2026</li>
+          <li><span class="meta-icon">⏰</span> 10:00 — 20:30 h cada día</li>
+          <li><span class="meta-icon">📍</span> Hotel Huerto del Cura, Elche</li>
+          <li><span class="meta-icon">📦</span> Materiales incluidos</li>
+          <li><span class="meta-icon">⏱️</span> +20h de formación activa</li>
+        </ul>
+        <p class="text-muted program-desc">
+          Dos días de inmersión real. Prácticas. Sorpresas. Speakers de nivel.
+          Te vas con técnicas, consciencia y —sobre todo— con el miedo vencido.
+        </p>
+      </div>
+    </div>
+
+    <!-- Benefits grid -->
+    <div class="benefits-wrap reveal">
+      <h3 class="heading-2 text-center" style="margin-bottom:2.5rem">
+        ¿Qué te llevas?
+      </h3>
+      <div class="benefits-grid">
+        {[
+          { icon: '🧠', title: 'Eliminas el miedo a la exposición', desc: 'Para siempre. No lo tapas; lo disuelves con técnica.' },
+          { icon: '🎯', title: 'Construyes discursos con impacto', desc: 'Estructura narrativa que engancha desde la primera frase.' },
+          { icon: '🔗', title: 'Conectas con cualquier audiencia', desc: 'Inversores, equipos, clientes, redes sociales. Sin excepción.' },
+          { icon: '💪', title: 'Confianza que se nota', desc: 'Seguridad real, no postura. La que se queda cuando la cámara se apaga.' },
+          { icon: '✨', title: 'Disfrutas hablar en público', desc: 'Sí, disfrutas. Lo que hoy es terror mañana es tu mejor herramienta.' },
+        ].map((b) => (
+          <div class="benefit-item">
+            <span class="benefit-icon">{b.icon}</span>
+            <div>
+              <strong>{b.title}</strong>
+              <p class="text-muted" style="font-size:0.875rem;margin-top:0.25rem">{b.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* Program */
+.program {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 700px;
+  margin-inline: auto;
+}
+.program-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.program-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.program-icon { font-size: 2rem; line-height: 1; }
+.program-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-top: 0.25rem;
+}
+.program-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.program-meta li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--clr-text);
+}
+.meta-icon { font-size: 1rem; }
+.program-desc { font-size: 0.95rem; }
+
+.program-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: 0.25rem;
+}
+.connector-line {
+  width: 2px;
+  height: 48px;
+  background: linear-gradient(to bottom, var(--clr-fuchsia), transparent);
+}
+.connector-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--clr-fuchsia);
+  box-shadow: 0 0 12px var(--clr-fuchsia-glow);
+  margin-block: 4px;
+}
+
+/* Benefits */
+.benefits-wrap {
+  margin-top: 5rem;
+  padding: 3rem;
+  background: var(--clr-bg-2);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+}
+.benefits-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.benefit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.benefit-icon {
+  font-size: 1.75rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+@media (max-width: 540px) {
+  .benefits-wrap { padding: 1.5rem; }
+}
+</style>

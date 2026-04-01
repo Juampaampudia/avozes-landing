@@ -1,0 +1,212 @@
+/* ======================================
+   AVOZES — Design System
+   Stack: Astro 5 · Zero Islands
+   Zero external CSS deps.
+   ====================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&display=swap');
+
+/* ---------- Tokens ---------- */
+:root {
+  --clr-bg:       #08080c;
+  --clr-bg-2:     #0f0f17;
+  --clr-surface:  rgba(255,255,255,0.04);
+  --clr-border:   rgba(255,255,255,0.08);
+  --clr-fuchsia:  #e8007d;
+  --clr-fuchsia-glow: rgba(232,0,125,0.35);
+  --clr-fuchsia-subtle: rgba(232,0,125,0.1);
+  --clr-text:     #ececf1;
+  --clr-muted:    #8b8ba7;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+
+  --radius-sm:  8px;
+  --radius-md:  16px;
+  --radius-lg:  24px;
+
+  --shadow-glow:   0 0 40px var(--clr-fuchsia-glow), 0 0 80px rgba(232,0,125,0.15);
+  --shadow-card:   0 4px 32px rgba(0,0,0,0.5);
+
+  --max-w: 1100px;
+  --gap:   clamp(1.5rem, 4vw, 3rem);
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--clr-bg);
+  color: var(--clr-text);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font: inherit; border: none; background: none; }
+ul, ol { list-style: none; }
+
+/* ---------- Typography Scale ---------- */
+.display {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.heading-1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.1;
+}
+.heading-2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.2;
+}
+.label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--clr-fuchsia);
+}
+
+/* ---------- Layout Utilities ---------- */
+.container {
+  width: min(var(--max-w), 100% - 3rem);
+  margin-inline: auto;
+}
+.section {
+  padding-block: clamp(5rem, 10vw, 9rem);
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--gap);
+}
+
+/* ---------- Components ---------- */
+
+/* Button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 2rem;
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.btn-primary {
+  background: var(--clr-fuchsia);
+  color: #fff;
+  box-shadow: 0 0 24px var(--clr-fuchsia-glow);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+.btn-ghost {
+  border: 1px solid var(--clr-border);
+  color: var(--clr-text);
+  background: var(--clr-surface);
+  backdrop-filter: blur(8px);
+}
+.btn-ghost:hover {
+  border-color: var(--clr-fuchsia);
+  color: var(--clr-fuchsia);
+  transform: translateY(-2px);
+}
+
+/* Card */
+.card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  backdrop-filter: blur(12px);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+.card:hover {
+  border-color: rgba(232,0,125,0.3);
+  transform: translateY(-4px);
+}
+
+/* Divider */
+.divider {
+  width: 48px;
+  height: 2px;
+  background: var(--clr-fuchsia);
+  border-radius: 2px;
+  margin-block: 1.25rem;
+}
+
+/* Pill tag */
+.tag {
+  display: inline-block;
+  background: var(--clr-fuchsia-subtle);
+  color: var(--clr-fuchsia);
+  border: 1px solid rgba(232,0,125,0.25);
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.3rem 0.85rem;
+  letter-spacing: 0.05em;
+}
+
+/* Glow ring decorations */
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--clr-fuchsia-glow) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------- Scroll-reveal animation ---------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.05); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.35s; }
+.reveal-delay-4 { transition-delay: 0.5s; }
+
+/* ---------- Utility ---------- */
+.text-fuchsia { color: var(--clr-fuchsia); }
+.text-muted   { color: var(--clr-muted); }
+.text-center  { text-align: center; }
+.mt-sm  { margin-top: 1rem; }
+.mt-md  { margin-top: 2rem; }
+.mt-lg  { margin-top: 3rem; }
+.mb-sm  { margin-bottom: 1rem; }

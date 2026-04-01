@@ -1,0 +1,91 @@
+---
+// Testimonials.astro — Social proof wall
+const testimonials = [
+  { name: 'Davinia Guilló', role: 'Subdirectora Comunicación y RSC · Ribera', quote: 'Salí con herramientas reales que apliqué en mi siguiente presentación al consejo. El cambio fue inmediato y perceptible.' },
+  { name: 'Isidro Monzó', role: 'Alcalde de Salinas, Alicante', quote: 'En el sector público hablar bien es supervivencia. AVOZES me dio estructura donde antes solo tenía intuición.' },
+  { name: 'Patricia Latorre', role: 'People Analytics Manager · PLD Space', quote: 'Nunca pensé que un evento de comunicación pudiera ser tan emotivo y tan técnico al mismo tiempo. Ester logra ese equilibrio perfecto.' },
+  { name: 'Conchi Aznar', role: 'CEO · Ofistyle', quote: 'Mi equipo notó el cambio antes de que yo se lo contara. Eso lo dice todo.' },
+  { name: 'Paloma Roca', role: 'Influencer y CEO · Paloma Roca Comunicaciones', quote: 'Creía que ya sabía comunicar. AVOZES me enseñó que apenas estaba arañando la superficie.' },
+  { name: 'Cristina Mulero', role: 'CEO · Brandty', quote: 'El formato experiencial es clave. No son charlas, son transformaciones. Diferencia brutal con cualquier otra formación.' },
+  { name: 'Aida Pastor', role: 'Cofundadora · Wilea', quote: 'Dos días que valen más que un año de cursos online. Intensidad, práctica y mucha autenticidad.' },
+  { name: 'Ana Gosálvez', role: 'Secretaria Provincial · CEV', quote: 'Lo que más me sorprendió fue la parte práctica. Sales habiendo hecho, no solo escuchado.' },
+];
+---
+<section class="section testimonials-section" id="testimonios" aria-labelledby="testimonios-title">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="label">Quienes lo vivieron</span>
+      <h2 class="heading-1 mt-sm" id="testimonios-title">
+        No te lo decimos nosotros.<br />
+        Te lo dicen <em style="color:var(--clr-fuchsia);font-style:italic">ellos</em>.
+      </h2>
+    </div>
+
+    <div class="testimonials-grid mt-lg">
+      {testimonials.map((t, i) => (
+        <blockquote class={`testimonial-card card reveal reveal-delay-${(i % 3) + 1}`}>
+          <p class="testimonial-quote">"{t.quote}"</p>
+          <footer class="testimonial-footer">
+            <div class="testimonial-avatar" aria-hidden="true">
+              {t.name.split(' ').map((w: string) => w[0]).join('').slice(0, 2)}
+            </div>
+            <div>
+              <cite class="testimonial-name">{t.name}</cite>
+              <p class="testimonial-role text-muted">{t.role}</p>
+            </div>
+          </footer>
+        </blockquote>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.testimonials-section { background: var(--clr-bg-2); }
+
+.testimonials-grid {
+  columns: 3 300px;
+  column-gap: 1.25rem;
+}
+.testimonial-card {
+  break-inside: avoid;
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.testimonial-quote {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--clr-text);
+  font-style: italic;
+}
+.testimonial-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--clr-border);
+}
+.testimonial-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--clr-fuchsia-subtle);
+  border: 1px solid rgba(232,0,125,0.3);
+  color: var(--clr-fuchsia);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.testimonial-name {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.875rem;
+  display: block;
+}
+.testimonial-role { font-size: 0.78rem; }
+</style>

@@ -1,0 +1,119 @@
+---
+// Speakers.astro — Authority wall
+const speakers = [
+  {
+    name: 'Ester Martínez',
+    role: 'Fundadora de AVOZES · Formadora en comunicación',
+    bio: 'Ha impactado a miles de profesionales como speaker en escenarios presenciales y digitales. Su método combina neurociencia, storytelling y presencia escénica para que cualquier persona pueda comunicar con autoridad y emoción.',
+    tag: 'Anfitriona',
+    imgUrl: 'https://estermartinez.es/wp-content/uploads/2025/09/Ester-Martinez-comunicacion.jpg'
+  },
+  {
+    name: 'Daniel Aragón',
+    role: 'Director Marketing, Innovación y Nuevos Negocios · Cádiz CF',
+    bio: 'Ex directivo del Grupo Prisa (Los 40 Principales, Cadena Dial). Ha impartido conferencias para Google, Toyota, Vodafone y El Corte Inglés. En AVOZES compartirá las claves de la voz como herramienta de liderazgo en la era digital.',
+    tag: 'Colaborador',
+    imgUrl: null
+  },
+  {
+    name: 'Sameldys García',
+    role: 'Conductora del evento · Comunicadora profesional',
+    bio: 'Especialista en la conducción de encuentros profesionales. Su capacidad para conectar con cualquier sala convierte la energía del evento en algo que se siente desde el primer minuto.',
+    tag: 'Conductora',
+    imgUrl: null
+  }
+];
+---
+<section class="section speakers-section" id="colaboradores" aria-labelledby="speakers-title">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="label">En escena</span>
+      <h2 class="heading-1 mt-sm" id="speakers-title">
+        Las personas detrás de <em style="color:var(--clr-fuchsia);font-style:italic">la experiencia</em>.
+      </h2>
+    </div>
+
+    <div class="speakers-grid mt-lg">
+      {speakers.map((s, i) => (
+        <article class={`speaker-card card reveal reveal-delay-${i + 1}`}>
+          <div class="speaker-image-wrap">
+            {s.imgUrl ? (
+              <img
+                src={s.imgUrl}
+                alt={`${s.name} — ${s.role}`}
+                width="80"
+                height="80"
+                loading="lazy"
+                class="speaker-img"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+              />
+            ) : null}
+            <div class="speaker-img-fallback" style={s.imgUrl ? 'display:none' : 'display:flex'}>
+              {s.name.split(' ').map(w => w[0]).join('').slice(0, 2)}
+            </div>
+            <span class="tag speaker-tag">{s.tag}</span>
+          </div>
+          <div class="speaker-body">
+            <h3 class="speaker-name">{s.name}</h3>
+            <p class="speaker-role text-muted">{s.role}</p>
+            <div class="divider"></div>
+            <p class="speaker-bio text-muted">{s.bio}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.speakers-section { background: var(--clr-bg-2); }
+.speakers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+.speaker-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.speaker-image-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.speaker-img,
+.speaker-img-fallback {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--clr-fuchsia);
+  box-shadow: 0 0 16px var(--clr-fuchsia-glow);
+  flex-shrink: 0;
+}
+.speaker-img-fallback {
+  background: var(--clr-fuchsia-subtle);
+  border: 2px solid var(--clr-fuchsia);
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--clr-fuchsia);
+}
+.speaker-tag {
+  position: absolute;
+  bottom: -0.25rem;
+  left: 56px;
+  font-size: 0.7rem;
+}
+.speaker-body { display: flex; flex-direction: column; gap: 0.4rem; }
+.speaker-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.speaker-role { font-size: 0.85rem; }
+.speaker-bio { font-size: 0.9rem; line-height: 1.65; }
+</style>

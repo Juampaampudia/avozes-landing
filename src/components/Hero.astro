@@ -1,0 +1,219 @@
+---
+// Hero.astro — Opening punch
+---
+<section class="hero" id="hero" aria-label="Bienvenida">
+  <!-- Decorative orbs -->
+  <div class="glow-orb hero-orb-1" aria-hidden="true"></div>
+  <div class="glow-orb hero-orb-2" aria-hidden="true"></div>
+
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <span class="tag reveal">V Edición · Elche, 30 y 31 de mayo de 2026</span>
+
+      <h1 class="display hero-title reveal reveal-delay-1">
+        Tu voz puede<br />
+        <em class="italic-fuchsia">transformar</em><br />
+        habitaciones enteras.
+      </h1>
+
+      <p class="hero-sub reveal reveal-delay-2">
+        Pero primero tienes que aprender a usarla.<br class="hide-mobile" />
+        <strong>AVOZES</strong> no es un curso. Es la experiencia que te hace
+        pasar de invisible a inevitable.
+      </p>
+
+      <div class="hero-ctas reveal reveal-delay-3">
+        <a href="#precios" class="btn btn-primary">
+          Reserva tu plaza — 850€ + IVA
+        </a>
+        <a href="#experiencia" class="btn btn-ghost">
+          ¿Qué incluye? →
+        </a>
+      </div>
+
+      <p class="hero-scarcity reveal reveal-delay-4">
+        🔥 Máximo <strong>30 plazas</strong>. V edición. Sin excepciones.
+      </p>
+    </div>
+
+    <div class="hero-visual reveal reveal-delay-2">
+      <div class="hero-image-wrap">
+        <img
+          src="https://estermartinez.es/wp-content/uploads/2025/09/ester-martinez-y-cuellar.jpg"
+          alt="Ester Martínez — formadora en comunicación"
+          width="520"
+          height="620"
+          loading="eager"
+          class="hero-img"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+        />
+        <div class="hero-img-placeholder" style="display:none">
+          <span>Ester Martínez</span>
+        </div>
+        <div class="hero-badge">
+          <span class="badge-number">V</span>
+          <span class="badge-text">Edición<br/>AVOZES</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <a href="#problema" class="scroll-hint" aria-label="Ir a la siguiente sección">
+    <div class="scroll-arrow"></div>
+  </a>
+</section>
+
+<style>
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-block: clamp(7rem, 12vw, 10rem) 4rem;
+}
+.hero-orb-1 {
+  width: 600px; height: 600px;
+  top: -100px; right: -100px;
+  animation: glow-pulse 6s ease-in-out infinite;
+}
+.hero-orb-2 {
+  width: 400px; height: 400px;
+  bottom: -150px; left: -100px;
+  opacity: 0.4;
+  animation: glow-pulse 8s ease-in-out infinite 2s;
+}
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+.hero-title {
+  margin-block: 1rem;
+  background: linear-gradient(135deg, #fff 60%, rgba(232,0,125,0.8));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.italic-fuchsia {
+  font-style: italic;
+  -webkit-text-fill-color: var(--clr-fuchsia);
+}
+.hero-sub {
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  color: var(--clr-muted);
+  line-height: 1.7;
+  max-width: 500px;
+}
+.hero-sub strong { color: var(--clr-text); }
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+.hero-scarcity {
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  color: var(--clr-muted);
+}
+.hero-scarcity strong { color: var(--clr-fuchsia); }
+
+/* Visual side */
+.hero-visual { display: flex; justify-content: center; }
+.hero-image-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+}
+.hero-img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  object-position: top;
+  box-shadow: var(--shadow-glow), var(--shadow-card);
+  border: 1px solid rgba(232,0,125,0.2);
+  aspect-ratio: 3/4;
+}
+.hero-img-placeholder {
+  width: 100%;
+  aspect-ratio: 3/4;
+  border-radius: var(--radius-lg);
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--clr-muted);
+}
+.hero-badge {
+  position: absolute;
+  bottom: -1rem;
+  left: -1rem;
+  background: var(--clr-fuchsia);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: var(--shadow-glow);
+}
+.badge-number {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #fff;
+}
+.badge-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: rgba(255,255,255,0.85);
+}
+
+/* Scroll hint */
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 2;
+}
+.scroll-arrow {
+  width: 20px; height: 20px;
+  border-right: 2px solid var(--clr-muted);
+  border-bottom: 2px solid var(--clr-muted);
+  transform: rotate(45deg);
+  animation: bounce 2s ease-in-out infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: rotate(45deg) translateY(0); }
+  50%       { transform: rotate(45deg) translateY(5px); }
+}
+
+.hide-mobile { display: inline; }
+
+@media (max-width: 768px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .hero-visual { order: -1; }
+  .hero-image-wrap { max-width: 280px; }
+  .hero-ctas { justify-content: center; }
+  .hero-sub { margin-inline: auto; }
+  .hide-mobile { display: none; }
+  .hero-badge { left: 50%; transform: translateX(-50%); }
+}
+</style>

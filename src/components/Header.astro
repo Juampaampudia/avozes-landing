@@ -1,0 +1,121 @@
+---
+// Header.astro — Fixed glass nav
+---
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a href="#top" class="logo" aria-label="AVOZES inicio">
+      <span class="logo-accent">A</span>VOZES
+    </a>
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="#problema">El problema</a>
+      <a href="#experiencia">La experiencia</a>
+      <a href="#colaboradores">Speakers</a>
+      <a href="#testimonios">Testimonios</a>
+      <a href="#precios">Precios</a>
+    </nav>
+    <a href="#precios" class="btn btn-primary header-cta">Reserva tu plaza</a>
+    <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" id="nav-toggle">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mobile" id="nav-mobile" aria-hidden="true">
+    <a href="#problema">El problema</a>
+    <a href="#experiencia">La experiencia</a>
+    <a href="#colaboradores">Speakers</a>
+    <a href="#testimonios">Testimonios</a>
+    <a href="#precios">Precios</a>
+    <a href="#precios" class="btn btn-primary" style="margin-top:1rem">Reserva tu plaza</a>
+  </div>
+</header>
+
+<style>
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(8,8,12,0.75);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  transition: background 0.3s ease;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+  gap: 1.5rem;
+}
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--clr-text);
+  flex-shrink: 0;
+}
+.logo-accent { color: var(--clr-fuchsia); }
+.nav {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+.nav a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--clr-muted);
+  transition: color 0.2s;
+}
+.nav a:hover { color: var(--clr-text); }
+.header-cta { padding: 0.6rem 1.25rem; font-size: 0.85rem; }
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+}
+.nav-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--clr-text);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.nav-mobile {
+  display: none;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem 1.5rem;
+  border-top: 1px solid var(--clr-border);
+}
+.nav-mobile a {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--clr-text);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--clr-border);
+}
+@media (max-width: 768px) {
+  .nav, .header-cta { display: none; }
+  .nav-toggle { display: flex; }
+  .nav-mobile.open { display: flex; }
+}
+</style>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const menu = document.getElementById('nav-mobile');
+  toggle?.addEventListener('click', () => {
+    const isOpen = menu?.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    menu?.setAttribute('aria-hidden', String(!isOpen));
+  });
+  // Close on link click
+  menu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('open');
+    toggle?.setAttribute('aria-expanded', 'false');
+    menu.setAttribute('aria-hidden', 'true');
+  }));
+</script>

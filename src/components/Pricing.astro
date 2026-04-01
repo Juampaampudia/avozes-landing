@@ -1,0 +1,220 @@
+---
+// Pricing.astro — Conversion section
+---
+<section class="section pricing-section" id="precios" aria-labelledby="precios-title">
+  <!-- Glow background -->
+  <div class="glow-orb pricing-orb" aria-hidden="true"></div>
+
+  <div class="container pricing-inner">
+    <div class="text-center reveal">
+      <span class="label">Inversión</span>
+      <h2 class="heading-1 mt-sm" id="precios-title">
+        30 plazas. Una sola decisión.
+      </h2>
+      <p class="text-muted mt-sm" style="max-width:520px; margin-inline:auto">
+        Ester mide cada detalle. No es un evento masivo —es una experiencia diseñada
+        para que haya transformación real. Por eso el límite es real.
+      </p>
+    </div>
+
+    <div class="pricing-card-wrap reveal reveal-delay-2">
+      <div class="pricing-card">
+        <!-- Scarcity badge -->
+        <div class="scarcity-badge">🔥 Máximo 30 plazas disponibles</div>
+
+        <div class="pricing-body">
+          <div class="pricing-left">
+            <h3 class="pricing-name">AVOZES V Edición</h3>
+            <p class="text-muted pricing-includes-title">Todo incluido:</p>
+            <ul class="pricing-includes">
+              <li>✓ Sesión online — 25 mayo (19:00h)</li>
+              <li>✓ 2 jornadas presenciales — 30 y 31 mayo</li>
+              <li>✓ Hotel Huerto del Cura, Elche</li>
+              <li>✓ +20 horas de formación activa</li>
+              <li>✓ Materiales del curso</li>
+              <li>✓ Acceso a speakers de nivel</li>
+            </ul>
+            <p class="pricing-note">* No incluye alojamiento ni almuerzo</p>
+          </div>
+
+          <div class="pricing-right">
+            <div class="price-wrap">
+              <span class="price-amount">850€</span>
+              <span class="price-tax">+ IVA</span>
+            </div>
+            <p class="price-sub text-muted">Pago único · Plaza confirmada</p>
+
+            <a
+              href="mailto:hola@estermartinez.es?subject=Reserva%20plaza%20AVOZES%20V%20Edición"
+              class="btn btn-primary pricing-cta"
+              id="cta-pricing"
+            >
+              Reservar mi plaza ahora →
+            </a>
+
+            <a
+              href="https://usercontent.one/wp/estermartinez.es/wp-content/uploads/2026/03/5-edicion-AVOZES-30-y-31-Mayo-26-1.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost pricing-cta-secondary"
+            >
+              Descargar dossier completo
+            </a>
+
+            <p class="pricing-guarantee text-muted">
+              ¿Dudas? <a href="mailto:hola@estermartinez.es" class="text-fuchsia">Escríbele a Ester directamente</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Location highlight -->
+    <div class="location-card card reveal reveal-delay-3">
+      <div class="location-icon" aria-hidden="true">📍</div>
+      <div>
+        <h3 class="location-name">Hotel Huerto del Cura · Elche</h3>
+        <p class="text-muted location-desc">
+          Un entorno con personalidad, declarado Jardín Artístico Nacional.
+          Porque si vamos a hablar de transformación, el escenario también importa.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.pricing-section {
+  position: relative;
+  overflow: hidden;
+}
+.pricing-orb {
+  width: 700px; height: 700px;
+  top: -200px; left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.3;
+  animation: glow-pulse 8s ease-in-out infinite;
+}
+.pricing-inner { position: relative; z-index: 1; }
+
+/* Card */
+.pricing-card-wrap { margin-top: 3rem; }
+.pricing-card {
+  max-width: 860px;
+  margin-inline: auto;
+  background: var(--clr-surface);
+  border: 1px solid rgba(232,0,125,0.25);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 0 60px rgba(232,0,125,0.12), var(--shadow-card);
+}
+.scarcity-badge {
+  background: var(--clr-fuchsia);
+  color: #fff;
+  text-align: center;
+  padding: 0.6rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.pricing-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.pricing-left {
+  padding: 2.5rem;
+  border-right: 1px solid var(--clr-border);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.pricing-name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.pricing-includes-title { font-size: 0.85rem; font-weight: 500; }
+.pricing-includes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.pricing-includes li {
+  font-size: 0.9rem;
+  color: var(--clr-text);
+}
+.pricing-note {
+  font-size: 0.78rem;
+  color: var(--clr-muted);
+  margin-top: auto;
+}
+
+.pricing-right {
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  text-align: center;
+}
+.price-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.price-amount {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #fff, var(--clr-fuchsia));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+.price-tax {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--clr-muted);
+}
+.price-sub { font-size: 0.82rem; }
+.pricing-cta {
+  width: 100%;
+  justify-content: center;
+  font-size: 1rem;
+  padding: 1rem 1.5rem;
+}
+.pricing-cta-secondary {
+  width: 100%;
+  justify-content: center;
+  font-size: 0.875rem;
+}
+.pricing-guarantee { font-size: 0.8rem; }
+
+/* Location */
+.location-card {
+  max-width: 860px;
+  margin-inline: auto;
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.location-icon { font-size: 2.5rem; flex-shrink: 0; }
+.location-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+.location-desc { font-size: 0.9rem; }
+
+@media (max-width: 640px) {
+  .pricing-body { grid-template-columns: 1fr; }
+  .pricing-left { border-right: none; border-bottom: 1px solid var(--clr-border); }
+  .location-card { flex-direction: column; text-align: center; }
+}
+</style>
